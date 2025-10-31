@@ -1,18 +1,86 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8" />
-    <title>FamShare - Prototype</title>
-    <style>
-      body { font-family: Arial, sans-serif; background:#f7f7fb; text-align:center; padding:50px; }
-      h1 { color: #1e3a8a; }
-      p { color: #ffffff; }
-      button { padding:10px 16px; font-size:16px; }
-    </style>
-  </head>
-  <body>
-    <h1>Bienvenue sur FamShare 🎉</h1>
-    <p>Prototype - page d'accueil</p>
-    <button onclick="alert('Bravo ! Tu as cliqué.')">Clique-moi</button>
-  </body>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>FamShare - Accueil</title>
+    <link rel="stylesheet" href="style.css">
+    <body>
+        <!-- En-tête / menu -->
+        <header>
+            <h1>FamShare</h1>
+            <nav>
+                <a href="index.html">Accueil</a> |
+                <a href="profiles.html">Familles</a> |
+                <a href="contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Layout : sidebar + contenu principal -->
+        <div class="layout">
+            <aside id="sidebar">
+                <!-- Contenu de la sidebar (exemple) -->
+                <h3>Menu</h3>
+                <nav>
+                    <a href="index.html">Accueil</a><br>
+                    <a href="profiles.html">Familles</a><br>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </aside>
+
+            <!-- Contenu principal -->
+            <div id="main-content">
+                <h1>FamShare</h1>
+                <p>La première plateforme d’échange culturel sécurisé entre familles du monde du transport.</p>
+                <button id="join-btn">Rejoindre la communauté</button>
+            </div>
+        </div>
+        </nav>
+        <div id="user-profile">
+            <img src="images/user.jpg" alt="Photo de profil">
+            <span>NomUtilisateur</span>
+            <button id="logout-btn">Déconnexion</button>
+        </div>
+    </div>
+
+    
+
+    <script src="script.js"></script>
+</body>
+
+<!-- Section "Comment ça fonctionne ?" -->
+<section id="how-it-works">
+    <h2>Comment ça fonctionne ?</h2>
+    <h3>Un échange réciproque en 4 étapes</h3>
+
+    <div class="steps">
+        <!-- Étape 1 -->
+        <div class="step">
+            <img src="images/icon-search.png" alt="Icône recherche">
+            <h4>1. Trouvez</h4>
+            <p>Recherchez une famille partenaire dans un autre pays qui partage vos valeurs et centres d’intérêt.</p>
+        </div>
+
+        <!-- Étape 2 -->
+        <div class="step">
+            <img src="images/icon-message.png" alt="Icône message">
+            <h4>4. Préparez</h4>
+            <p>Discutez, planifiez les dates et préparez votre enfant pour le séjour.</p>
+        </div>
+
+        <!-- Étape 3 -->
+        <div class="step">
+            <img src="images/icon-plane.png" alt="Icône avion">
+            <h4>2. Immersion</h4>
+            <p>Votre enfant séjourne dans la famille d’accueil pendant plusieurs semaines pour une immersion culturelle complète.</p>
+        </div>
+
+        <!-- Étape 4 -->
+        <div class="step">
+            <img src="images/icon-family.png" alt="Icône famille">
+            <h4>3. Réciprocité</h4>
+            <p>Accueillez ensuite l’enfant de la famille partenaire pendant la même période pour vivre l’expérience à double sens.</p>
+        </div>
+
+    </div>
+</section>
 </html>
