@@ -1,46 +1,69 @@
-/* Réinitialisation et réglages de base */
+/* ------------------------------
+   Variables (couleurs / réutilisables)
+------------------------------- */
+:root {
+    /* Exemple : --primary: #18643d;  Ajoute des variables ici si besoin */
+}
+
+/* ------------------------------
+   Reset / base
+------------------------------- */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: Helvetica, Arial, sans-serif;
 }
 
 body {
-    /* display: flex;  -- retiré : on utilise un wrapper .layout pour le layout sidebar+contenu */
-    min-height: 100vh;        /* Hauteur totale de la fenêtre */
+    min-height: 100vh;
     background-color: #bab085e2;
 }
-/* -------------------------------------------------------------------------- */
+
+/* ------------------------------
+   Layout principal
+   .layout contient la sidebar + le contenu
+------------------------------- */
 .layout {
-    display: flex; /* met aside et main côte à côte */
+    display: flex; /* met aside et main côte à côte (utile si sidebar non-fixed) */
 }
 
+/* ------------------------------
+   Sidebar
+   barre latérale fixe à gauche
+------------------------------- */
 #sidebar {
-    width: 350px;               /* Largeur fixe */
-    background-color: #ffffff;  /* Couleur de fond de la sidebar */
-    color: #333;
+    width: 275px;               /* Largeur fixe */
+    background-color: #8daeeb;  /* Couleur de fond de la sidebar */
+    color: #000000; 
     display: flex;
     flex-direction: column;     /* Les éléments s’empilent verticalement */
-    justify-content: flex-start;
+    justify-content: flex-start; /* aligne les éléments en haut */
+    align-items: stretch;       /* les éléments prennent toute la largeur */
     padding: 20px;
     height: 100vh;
     position: fixed;            /* Sidebar toujours visible */
+    top: 0;                     /* ancre la sidebar en haut de la fenêtre */
+    left: 0;                    /* ancre à gauche */
+    z-index: 1000;              /* s'assure qu'elle reste au-dessus du contenu */
 }
-/* -------------------------------------------------------------------------- */
+
+/* ------------------------------
+   Main content (zone principale)
+------------------------------- */
 #main-content {
-    margin-left: 350px;     /* Laisser la place pour la sidebar (même largeur) */
-    padding: 50px;
+    margin-left: 300px;     /* Laisser la place pour la sidebar */
+    padding: 75px 50px 50px 20px; /* top right bottom left */
     flex: 1;                /* prend tout l’espace restant */
-    text-align: center;
+    text-align: center; 
     background-image: url('images/family-bg.jpg');
     background-size: cover; /* l’image couvre tout le bloc */
     background-position: center;
-    color: #333;
+    color: #000000; 
 }
 
 #main-content h1 {
-    font-size: 48px;
+    font-size: 82px;
     margin-bottom: 20px;
 }
 
@@ -49,9 +72,38 @@ body {
     margin-bottom: 30px;
 }
 
+/* ------------------------------
+   HERO section (grand bandeau en haut)
+------------------------------- */
+#hero {
+    min-height: 70vh;             /* occupe 70% de la hauteur de la fenêtre */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;      /* centre verticalement */
+    align-items: center;          /* centre horizontalement */
+    text-align: center;
+    padding: 40px 20px;
+    color: white;                 /* texte clair quand image de fond visible */
+}
+
+#hero .hero-sub {
+    font-size: 20px;
+    max-width: 900px;
+    margin: 10px auto 20px;
+}
+
+#hero h1 {
+    font-size: 64px;
+    line-height: 1.05;
+    margin-bottom: 10px;
+}
+
+/* ------------------------------
+   Composants : boutons
+------------------------------- */
 #join-btn {
     padding: 15px 30px;
-    background-color: #ff6347;  /* couleur bouton rouge-orange */
+    background-color: #18643d;  /* couleur bouton */
     color: white;
     border: none;
     border-radius: 5px;
@@ -60,11 +112,13 @@ body {
 }
 
 #join-btn:hover {
-    background-color: #e5533d;
+    background-color: #25342d;
 }
 
-/* -------------------------------------------------------------------------- */
-.how-it-works, #how-it-works {
+/* ------------------------------
+   Section: Comment ça fonctionne ?
+------------------------------- */
+#how-it-works {
     margin: 50px auto;
     max-width: 1000px;
     text-align: center;
@@ -72,7 +126,7 @@ body {
 }
 
 .steps {
-    display: flex;           /* aligner les 4 rectangles sur une ligne */
+    display: flex;           /* aligner les .step sur une ligne */
     justify-content: space-between;
     flex-wrap: wrap;         /* passe à la ligne si l’écran est trop petit */
     margin-top: 30px;
@@ -82,7 +136,7 @@ body {
     background-color: white;
     padding: 20px;
     border-radius: 10px;
-    width: 22%;              /* 4 rectangles font environ 22% chacun avec un petit espace */
+    width: 25%;              /* 4 rectangles côte à côte */
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     margin-bottom: 20px;
 }
@@ -95,4 +149,21 @@ body {
 .step h4 {
     margin-bottom: 10px;
 }
+
+/* ------------------------------
+   Responsive / médias
+------------------------------- */
+@media (max-width: 768px) {
+    #hero { min-height: 50vh; padding: 30px 15px; }
+    #hero h1 { font-size: 32px; }
+    #hero .hero-sub { font-size: 16px; }
+    .steps .step { width: 100%; }
+    #main-content { margin-left: 0; padding-left: 15px; }
+    #sidebar { position: static; width: 100%; height: auto; }
+}
+
+/* ------------------------------
+   Utilities / fin
+------------------------------- */
+
 

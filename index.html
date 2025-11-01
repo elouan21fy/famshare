@@ -2,85 +2,75 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>FamShare - Accueil</title>
+    <title>FamShare</title>
     <link rel="stylesheet" href="style.css">
     <body>
-        <!-- En-tête / menu -->
-        <header>
-            <h1>FamShare</h1>
-            <nav>
-                <a href="index.html">Accueil</a> |
-                <a href="profiles.html">Familles</a> |
-                <a href="contact.html">Contact</a>
-            </nav>
-        </header>
-
         <!-- Layout : sidebar + contenu principal -->
         <div class="layout">
             <aside id="sidebar">
                 <!-- Contenu de la sidebar (exemple) -->
-                <h3>Menu</h3>
                 <nav>
                     <a href="index.html">Accueil</a><br>
-                    <a href="profiles.html">Familles</a><br>
+                    <a href="rechercher.html">Rechercher</a><br>
+                    <a href="messages.html">Messages</a><br>
+                    <a href="mes_echanges.html">Mes Échanges</a><br>
+                    <a href="sécurité.html">Sécurité</a><br>
+                    <a href="mon_profil.html">Mon Profil</a><br>
                     <a href="contact.html">Contact</a>
                 </nav>
+                    <div id="user-profile">
+                     <img src="images/user.jpg" alt="Photo de profil">
+                    <span>NomUtilisateur</span>
+                    <button id="login-btn">Connexion</button>
+        </div>
             </aside>
 
             <!-- Contenu principal -->
             <div id="main-content">
-                <h1>FamShare</h1>
-                <p>La première plateforme d’échange culturel sécurisé entre familles du monde du transport.</p>
-                <button id="join-btn">Rejoindre la communauté</button>
+                <!-- HERO : grand bandeau en haut avec titre, sous-texte et bouton -->
+                <section id="hero">
+                    <h1>FamShare</h1>
+                    <p class="hero-sub">La première plateforme d’échange culturel sécurisé entre familles du monde du transport.</p>
+                    <button id="join-btn">Rejoindre la communauté</button>
+                </section>
+
+                <!-- Section "Comment ça fonctionne ?" (déplacée à l'intérieur de #main-content) -->
+                <section id="how-it-works">
+                    <h2>Comment ça fonctionne ?</h2>
+                    <p>Un échange réciproque en 4 étapes</p>
+                    <div class="steps">
+                        <!-- Étape 1 -->
+                        <div class="step">
+                            <img src="images/icon-search.png" alt="Icône recherche">
+                            <h4>1. Trouvez</h4>
+                            <p>Recherchez une famille partenaire dans un autre pays qui partage vos valeurs et centres d’intérêt.</p>
+                        </div>
+
+                        <!-- Étape 2 -->
+                        <div class="step">
+                            <img src="images/icon-message.png" alt="Icône message">
+                            <h4>2. Préparez</h4>
+                            <p>Discutez, planifiez les dates et préparez votre enfant pour le séjour.</p>
+                        </div>
+
+                        <!-- Étape 3 -->
+                        <div class="step">
+                            <img src="images/icon-plane.png" alt="Icône avion">
+                            <h4>3. Immersion</h4>
+                            <p>Votre enfant séjourne dans la famille d’accueil pendant plusieurs semaines pour une immersion culturelle complète.</p>
+                        </div>
+
+                        <!-- Étape 4 -->
+                        <div class="step">
+                            <img src="images/icon-family.png" alt="Icône famille">
+                            <h4>4. Réciprocité</h4>
+                            <p>Accueillez ensuite l’enfant de la famille partenaire pendant la même période pour vivre l’expérience à double sens.</p>
+                        </div>
+
+                    </div>
+                </section>
             </div>
         </div>
         </nav>
-        <div id="user-profile">
-            <img src="images/user.jpg" alt="Photo de profil">
-            <span>NomUtilisateur</span>
-            <button id="logout-btn">Déconnexion</button>
-        </div>
-    </div>
-
-    
-
-    <script src="script.js"></script>
 </body>
-
-<!-- Section "Comment ça fonctionne ?" -->
-<section id="how-it-works">
-    <h2>Comment ça fonctionne ?</h2>
-    <h3>Un échange réciproque en 4 étapes</h3>
-
-    <div class="steps">
-        <!-- Étape 1 -->
-        <div class="step">
-            <img src="images/icon-search.png" alt="Icône recherche">
-            <h4>1. Trouvez</h4>
-            <p>Recherchez une famille partenaire dans un autre pays qui partage vos valeurs et centres d’intérêt.</p>
-        </div>
-
-        <!-- Étape 2 -->
-        <div class="step">
-            <img src="images/icon-message.png" alt="Icône message">
-            <h4>4. Préparez</h4>
-            <p>Discutez, planifiez les dates et préparez votre enfant pour le séjour.</p>
-        </div>
-
-        <!-- Étape 3 -->
-        <div class="step">
-            <img src="images/icon-plane.png" alt="Icône avion">
-            <h4>2. Immersion</h4>
-            <p>Votre enfant séjourne dans la famille d’accueil pendant plusieurs semaines pour une immersion culturelle complète.</p>
-        </div>
-
-        <!-- Étape 4 -->
-        <div class="step">
-            <img src="images/icon-family.png" alt="Icône famille">
-            <h4>3. Réciprocité</h4>
-            <p>Accueillez ensuite l’enfant de la famille partenaire pendant la même période pour vivre l’expérience à double sens.</p>
-        </div>
-
-    </div>
-</section>
 </html>
